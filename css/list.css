@@ -1,0 +1,91 @@
+.text{
+    width:30vw;
+    text-align:center;
+    margin-left: 5vw;
+}
+
+.title{
+    font-size: 4vw;
+    font-family: 'Alata', sans-serif;
+}
+
+.subtitle{
+    font-size: 2vw;
+    font-style: italic;
+    margin-top:-1vw;
+}
+
+.description{
+    font-family: 'Abel', sans-serif;
+    margin-top:2vw;
+    font-size:1.25vw;
+}
+
+.component{
+    height:15vw;
+    width: 30vw;
+    background-color:#f9fafb;
+    border-radius:2vw;
+    box-shadow: 0.3vw 0.3vw rgba(222, 222, 222, 1);
+}
+
+.list{
+    margin-left: 5vw;
+    margin-top: 5vw;
+}
+
+.trend-name {
+    font-size: 1.5vw;
+    text-align: left;
+    margin-left: 2vw;
+    padding-top: 1vw;
+    position: relative;
+  }
+  
+  .trend-name::before {
+    content: "";
+    display: inline-block;
+    width: 1vw;
+    height: 1vw;
+    background-color:rgba(202, 73, 140, 1);
+    border-radius: 50%;
+    margin-right: 0.8vw;
+    vertical-align: middle;
+  }
+  
+
+.trend-text{
+    text-align:left;
+    margin-left: 2vw;
+    padding-top:1vw;
+}
+
+.impact{
+    background-color:rgba(242, 127, 119, 1);
+    color:rgba(95, 15, 11, 1);
+    font-family: 'Abel', sans-serif;
+    border-radius:2vw;
+    width:10vw;
+    margin-left:2vw;
+    margin-top:1vw;
+}
+
+.time{
+    background-color:rgb(224, 224, 224);
+    color:rgba(100, 101, 112, 1);
+    font-family: 'Abel', sans-serif;
+    border-radius:2vw;
+    width:7vw;
+    margin-left:2vw;
+    margin-top:1vw; 
+}
+
+.component.highlight {
+    outline: 0.4vw solid rgba(202, 73, 140, 1);
+    transition: outline 0.3s ease-in-out;
+}
+
+.logo{
+    width:10vw;
+}
+  

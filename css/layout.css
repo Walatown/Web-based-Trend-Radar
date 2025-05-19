@@ -1,0 +1,23 @@
+.main-flex-container {
+  display: flex;
+  align-items: flex-start;
+  padding: 2vw 5vw;
+  gap: 4vw;
+  height: calc(100vh - 150px);
+}
+
+.list-container {
+  flex: 1;
+  min-width: 350px;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 1vw;
+}
+
+.radar-wrapper {
+  width: 50vw;
+  max-width: 700px;
+  position: sticky;
+  top: 2vw;
+  align-self: flex-start;
+}
