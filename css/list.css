@@ -27,6 +27,7 @@
     background-color:#f9fafb;
     border-radius:2vw;
     box-shadow: 0.3vw 0.3vw rgba(222, 222, 222, 1);
+    margin-top:2vw;
 }
 
 .list{
@@ -65,9 +66,10 @@
     color:rgba(95, 15, 11, 1);
     font-family: 'Abel', sans-serif;
     border-radius:2vw;
-    width:10vw;
+    width:8.5vw;
     margin-left:2vw;
     margin-top:1vw;
+    padding-left:0.5vw;
 }
 
 .time{
@@ -75,17 +77,13 @@
     color:rgba(100, 101, 112, 1);
     font-family: 'Abel', sans-serif;
     border-radius:2vw;
-    width:7vw;
+    width:6vw;
     margin-left:2vw;
     margin-top:1vw; 
+    padding-left:0.5vw;
 }
 
 .component.highlight {
     outline: 0.4vw solid rgba(202, 73, 140, 1);
     transition: outline 0.3s ease-in-out;
 }
-
-.logo{
-    width:10vw;
-}
-  

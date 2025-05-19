@@ -8,17 +8,23 @@
 
 /* Unified body styling (choose #f9fafb for consistency with list background) */
 body {
-  background: #f9fafb;
+  background: white;
   color: #333;
   line-height: 1.6;
 }
 
 /* Unified header styling (choose colored version for visual structure) */
 header {
-  background: #4f46e5;
+  background:white;
   color: #fff;
   padding: 1rem;
-  text-align: center;
+  text-align: left;
+}
+
+/* Logo positioning */
+.logo{
+  width:10vw;
+  margin-left: 1vw;
 }
 
 /* Button styles */
@@ -35,13 +41,4 @@ header {
 
 .primary-btn:hover {
   opacity: 0.9;
-}
-
-/* Footer styling */
-footer {
-  margin-top: 2rem;
-  padding: 1rem;
-  text-align: center;
-  background: #1f2937;
-  color: #fff;
 }
