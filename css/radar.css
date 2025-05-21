@@ -51,3 +51,36 @@
 .shape:hover::after {
   display: block;
 }
+.legend{
+  display:flex;
+  justify-content:space-between;
+  margin-top:1.5vw;
+}
+.trend-type-social{
+  font-size:1.2vw;
+}
+.trend-type-technology{
+  font-size:1.2vw;
+}
+.trend-type-social::before {
+  content: "";
+  display: inline-block;
+  width: 1vw;
+  height: 1vw;
+  background-color:rgba(202, 73, 140, 1);
+  border-radius: 50%;
+  margin-right: 0.8vw;
+  vertical-align: middle;
+}
+.trend-type-technology::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-right: 0.8vw;
+    vertical-align: middle;
+    border-left: 0.6vw solid transparent;
+    border-right: 0.6vw solid transparent;
+    border-bottom: 1vw solid #a7e380;
+  }
+  
