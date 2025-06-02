@@ -22,38 +22,51 @@
 }
 
 .component{
-    height:15vw;
-    width: 30vw;
+    display: flex;
+    flex-direction: column;
     background-color:#f9fafb;
     border-radius:2vw;
     box-shadow: 0.3vw 0.3vw rgba(222, 222, 222, 1);
     margin-top:2vw;
+    padding: 1vw;
 }
 
 .list{
-    margin-left: 5vw;
-    margin-top: 5vw;
+    margin: 5vw;
 }
 
-.trend-name {
-    font-size: 1.5vw;
-    text-align: left;
-    margin-left: 2vw;
-    padding-top: 1vw;
-    position: relative;
-  }
-  
-  .trend-name::before {
-    content: "";
-    display: inline-block;
-    width: 1vw;
-    height: 1vw;
-    background-color:rgba(202, 73, 140, 1);
-    border-radius: 50%;
-    margin-right: 0.8vw;
-    vertical-align: middle;
-  }
-  
+.title-div {
+  display: flex;
+  padding-top: 1vw;
+  align-items: center; 
+  gap: 1vw; 
+}
+
+.title-div::before {
+  content: "";
+  display: inline-block;
+}
+
+.title-div[data-type="technology"]::before {
+  width: 1vw;
+  height: 1vw;
+  border-radius: 50%;
+  background-color: rgba(202, 73, 140, 1);
+  margin-left: 0.8vw;
+
+}
+
+.title-div[data-type="social"]::before {
+  width: 0;
+  height: 0;
+  border-left: 0.5vw solid transparent;
+  border-right: 0.5vw solid transparent;
+  border-bottom: 1vw solid rgba(153, 221, 107, 1);
+  margin-left: 0.8vw;
+
+}
+
+
 
 .trend-text{
     text-align:left;
@@ -62,28 +75,31 @@
 }
 
 .impact{
-    background-color:rgba(242, 127, 119, 1);
-    color:rgba(95, 15, 11, 1);
+    background-color:rgb(224, 224, 224);
+    color:rgba(100, 101, 112, 1);
     font-family: 'Abel', sans-serif;
     border-radius:2vw;
-    width:8.5vw;
+    padding: 0.2vw 0.8vw; 
+    display: inline-block;
     margin-left:2vw;
     margin-top:1vw;
-    padding-left:0.5vw;
+    width: fit-content;
 }
+
 
 .time{
     background-color:rgb(224, 224, 224);
     color:rgba(100, 101, 112, 1);
     font-family: 'Abel', sans-serif;
     border-radius:2vw;
-    width:6vw;
+    padding: 0.2vw 0.8vw; 
+    display: inline-block;
     margin-left:2vw;
     margin-top:1vw; 
-    padding-left:0.5vw;
+    width: fit-content;
 }
 
 .component.highlight {
-    outline: 0.4vw solid rgba(202, 73, 140, 1);
+    outline: 0.2vw solid rgba(202, 73, 140, 1);
     transition: outline 0.3s ease-in-out;
 }

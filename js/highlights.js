@@ -16,16 +16,26 @@ const observer = new IntersectionObserver(
         if (currentlyHighlighted) {
           clearTimeout(timeout);
           currentlyHighlighted.classList.remove('highlight');
+
+
+          const previousId = currentlyHighlighted.getAttribute('data-id');
+          const prevRadar = document.querySelector(`.shape[data-id="${previousId}"]`);
+          if (prevRadar) prevRadar.classList.remove('shape-highlight');
         }
 
         currentlyHighlighted = topComponent;
         topComponent.classList.add('highlight');
 
-        // Remove highlight after 3 seconds
+        const currentId = topComponent.getAttribute('data-id');
+        const radarDot = document.querySelector(`.shape[data-id="${currentId}"]`);
+        if (radarDot) radarDot.classList.add('shape-highlight');
+
         timeout = setTimeout(() => {
           topComponent.classList.remove('highlight');
           currentlyHighlighted = null;
-        }, 3000);
+
+          if (radarDot) radarDot.classList.remove('shape-highlight');
+        }, 5000);
       }
     }
   },
