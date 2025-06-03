@@ -1,9 +1,9 @@
 .main-flex-container {
   display: flex;
   align-items: flex-start;
-  padding: 2vw 5vw;
+  padding: 0vw 5vw;
   gap: 4vw;
-  height: calc(100vh - 150px);
+  height: calc(100vh - 100px);
 }
 
 .list-container {
@@ -31,7 +31,7 @@
 .list-container::-webkit-scrollbar-thumb {
   background: rgba(230, 131, 61, 1);
   border-radius: 4px;
-  border: 2px solid #f5f5f5; /* optional padding effect */
+  border: 2px solid #f5f5f5; 
 }
 
 .list-container::-webkit-scrollbar-thumb:hover {
@@ -42,7 +42,5 @@
   width: 50vw;
   max-width: 37vw;
   position: sticky;
-  top: 2vw;
   align-self: flex-start;
-  margin-bottom:6vw;
 }

@@ -1,7 +1,7 @@
 .radar-wrapper {
   width: 50vw;
   position: relative;
-  margin: auto;
+  margin: 1rem 0;
 }
 .radar-img {
   width: 100%;
@@ -94,5 +94,27 @@
   margin-right: 0.8vw;
   vertical-align: middle;
   }
+.filters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  
+}
+  .filter-btn {
+  padding: 0.5vw 1vw;
+  margin: 0.2vw;
+  background-color: #eee;
+  border: none;
+  border-radius: 1vw;
+  cursor: pointer;
+  font-family: 'Abel', sans-serif;
+  width: 6rem;
+}
+
+.filter-btn.active {
+  background-color: #c35323;
+  color: #fff;
+}
 
   

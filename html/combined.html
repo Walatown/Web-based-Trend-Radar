@@ -21,7 +21,6 @@
   </header>
 
   <main class="main-flex-container">
-    <!-- Left: Text and List -->
     <div class="list-container">
       <div class="text">
         <h2 class="subtitle">Trends and signals of change</h2>
@@ -34,16 +33,16 @@
       </div>
 
       <div class="list">
-        <div class="component" data-id="trend-8" data-type="technology">
+        <div class="component" data-id="trend-8" data-type="technology" data-impact="low" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="highest">low impact</h4>
+          <h4 class="impact">low impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
-        <div class="component" data-id="trend-5" data-type="technology">
+        <div class="component" data-id="trend-5" data-type="technology" data-impact="high" data-time="3-years"> 
           <div class="title-div" data-type="social"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="low">high impact</h4>
+          <h4 class="impact">high impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
         <div class="component" data-id="trend-4" data-type="technology">
@@ -52,25 +51,25 @@
           <h4 class="impact" data-impact="medium">highest impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
-        <div class="component" data-id="trend-1">
+        <div class="component" data-id="trend-1" data-type="technology" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Generative AI</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
           <h4 class="impact" data-impact="highest">highest impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
-        <div class="component" data-id="trend-2" data-type="technology">
+        <div class="component" data-id="trend-2" data-type="technology" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="social"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="highest">low impact</h4>
+          <h4 class="impact">low impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
-        <div class="component" data-id="trend-3">
+        <div class="component" data-id="trend-3" data-type="technology" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
           <h4 class="impact" data-impact="low">medium impact</h4>
           <h4 class="time">0-3 years</h4>
         </div>
-        <div class="component" data-id="trend-6">
+        <div class="component" data-id="trend-6" data-type="social" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="social"><h2 class="trend-name">Spacial Constrains</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
           <h4 class="impact" data-impact="high" >highest impact</h4>
@@ -83,18 +82,40 @@
           <h4 class="time">0-3 years</h4>
         </div>
       </div>
-      <!-- Add more components as needed -->
-    </div>
+    </div> 
 
     <!-- Right: Radar -->
-    <div class="radar-wrapper">
-      <img class="radar-img" src="../assets/radar.svg" />
-      <div id="shape-container"></div>
-      <div class="legend">
-        <h2 class="trend-type-social">Social and Business trends</h2>
-        <h2 class="trend-type-technology">Technology trends</h2>
+     <div class="radar-overview">
+        <div class="radar-wrapper">
+          <img class="radar-img" src="../assets/radar.svg" />
+          <div id="shape-container"></div>
+          <!-- <div class="legend">
+            <h2 class="trend-type-social">Social and Business trends</h2>
+            <h2 class="trend-type-technology">Technology trends</h2>
+          </div> -->
+        </div>
+
+        <div class="filters">
+          <h3>Focus areas</h3>
+          <div class="filter-group" id="type-filters">
+            <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology</button>
+            <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social</button>
+          </div>
+
+          <div class="filter-group" id="impact-filters">
+            <button class="filter-btn" data-filter-type="impact" data-filter-value="low">Low</button>
+            <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">Medium</button>
+            <button class="filter-btn" data-filter-type="impact" data-filter-value="high">High</button>
+            <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">Highest</button>
+          </div>
+
+          <div class="filter-group" id="time-filters">
+            <button class="filter-btn" data-filter-type="time" data-filter-value="0-3">0-3 years</button>
+            <button class="filter-btn" data-filter-type="time" data-filter-value="3-5">3-5 years</button>
+            <button class="filter-btn" data-filter-type="time" data-filter-value="10+">10+ years</button>
+          </div>
+        </div>
       </div>
-    </div>
   </main>
   <!-- Scripts -->
   <script src="../js/highlights.js"></script>
