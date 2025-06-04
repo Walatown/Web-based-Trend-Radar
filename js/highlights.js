@@ -29,13 +29,6 @@ const observer = new IntersectionObserver(
         const currentId = topComponent.getAttribute('data-id');
         const radarDot = document.querySelector(`.shape[data-id="${currentId}"]`);
         if (radarDot) radarDot.classList.add('shape-highlight');
-
-        timeout = setTimeout(() => {
-          topComponent.classList.remove('highlight');
-          currentlyHighlighted = null;
-
-          if (radarDot) radarDot.classList.remove('shape-highlight');
-        }, 5000);
       }
     }
   },
@@ -44,5 +37,15 @@ const observer = new IntersectionObserver(
     threshold: 0.6
   }
 );
+
+document.addEventListener("DOMContentLoaded", () => {
+  const components = document.querySelectorAll(".component");
+
+  components.forEach(component => {
+    component.addEventListener("click", () => {
+      showPopup(); // This will load and display your pop_up.html
+    });
+  });
+});
 
 components.forEach(component => observer.observe(component));

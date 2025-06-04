@@ -89,17 +89,17 @@
   display: inline-block;
   width: 1vw;
   height: 1vw;
-  background-color:rgba(202, 73, 140, 1);
+  background-color: #de569e;
   border-radius: 50%;
   margin-right: 0.8vw;
   vertical-align: middle;
   }
+
 .filters {
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  
 }
   .filter-btn {
   padding: 0.5vw 1vw;

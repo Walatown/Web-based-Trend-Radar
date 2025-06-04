@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+
 window.addEventListener('load', () => {
   placeShapeAt(0.4, 0.4, 'circle', { id: 'trend-4', type: "technology" });
 

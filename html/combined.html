@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/list.css" />
   <link rel="stylesheet" href="../css/radar.css" />
   <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/pop_up.css" />
 </head>
 
 <body>
@@ -36,50 +37,50 @@
         <div class="component" data-id="trend-8" data-type="technology" data-impact="low" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact">low impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact">low impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
-        <div class="component" data-id="trend-5" data-type="technology" data-impact="high" data-time="3-years"> 
+        <div class="component" data-id="trend-5" data-type="social" data-impact="high" data-time="3-years"> 
           <div class="title-div" data-type="social"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact">high impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact">high impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
         <div class="component" data-id="trend-4" data-type="technology">
           <div class="title-div" data-type="technology"><h2 class="trend-name"> API</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="medium">highest impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact" data-impact="medium">highest impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
         <div class="component" data-id="trend-1" data-type="technology" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Generative AI</h2></div>
-          <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="highest">highest impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <p class="trend-text"> Generative AI is a type of artificial intelligence that can create new content like text, images, music, audio, and videos. It does this by learning patterns from existing data and then using that knowledge to generate new and unique outputs.</p>
+          <h5 class="impact" data-impact="highest">highest impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
-        <div class="component" data-id="trend-2" data-type="technology" data-impact="highest" data-time="3-years">
+        <div class="component" data-id="trend-2" data-type="social" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="social"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact">low impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact">low impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
         <div class="component" data-id="trend-3" data-type="technology" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="technology"><h2 class="trend-name">Example name</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="low">medium impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact" data-impact="low">medium impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
         <div class="component" data-id="trend-6" data-type="social" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="social"><h2 class="trend-name">Spacial Constrains</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="high" >highest impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact" data-impact="high" >highest impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
-        <div class="component" data-id="trend-7">
+        <div class="component" data-id="trend-7" data-type="social" data-impact="highest" data-time="3-years">
           <div class="title-div" data-type="social"><h2 class="trend-name">Net Zero</h2></div>
           <p class="trend-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer viverra venenatis accumsan.</p>
-          <h4 class="impact" data-impact="highest">highest impact</h4>
-          <h4 class="time">0-3 years</h4>
+          <h5 class="impact" data-impact="highest">highest impact</h5>
+          <h5 class="time">0-3 years</h5>
         </div>
       </div>
     </div> 
@@ -89,10 +90,6 @@
         <div class="radar-wrapper">
           <img class="radar-img" src="../assets/radar.svg" />
           <div id="shape-container"></div>
-          <!-- <div class="legend">
-            <h2 class="trend-type-social">Social and Business trends</h2>
-            <h2 class="trend-type-technology">Technology trends</h2>
-          </div> -->
         </div>
 
         <div class="filters">
@@ -119,6 +116,7 @@
   </main>
   <!-- Scripts -->
   <script src="../js/highlights.js"></script>
+  <script src="../js/pop_up.js"></script>
   <script src="../js/radar.js"></script>
 </body>
 </html>

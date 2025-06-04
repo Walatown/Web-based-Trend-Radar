@@ -26,9 +26,15 @@
     flex-direction: column;
     background-color:#f9fafb;
     border-radius:2vw;
-    box-shadow: 0.3vw 0.3vw rgba(222, 222, 222, 1);
     margin-top:2vw;
-    padding: 1vw;
+    padding: 1vw;  
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.component:hover {
+  transform: scale(1.02);
+  box-shadow: 0.4vw 0.4vw rgba(200, 200, 200, 0.9); /* optional shadow boost on hover */
+  cursor: pointer;
 }
 
 .list{
@@ -98,6 +104,15 @@
 }
 
 .component.highlight {
-    outline: 0.2vw solid rgba(202, 73, 140, 1);
-    transition: outline 0.3s ease-in-out;
+  border-left-width: 0.5vw;
+  border-left-style: solid;
+  transition: border-left 0.3s ease-in-out;
+}
+
+.component.highlight[data-type="technology"] {
+  border-left-color: #de569e
+}
+
+.component.highlight[data-type="social"] {
+  border-left-color: #a7e380
 }
