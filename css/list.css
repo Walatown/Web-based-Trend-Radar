@@ -37,6 +37,19 @@
   cursor: pointer;
 }
 
+.component,
+.shape {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+}
+
+.component.hidden,
+.shape.hidden {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+
 .list{
     margin: 5vw;
 }

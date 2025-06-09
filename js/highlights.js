@@ -34,7 +34,7 @@ const observer = new IntersectionObserver(
   },
   {
     root: null, // viewport
-    threshold: 0.6
+    threshold: 1.0
   }
 );
 

@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function applyFilters() {
     const allDots = document.querySelectorAll(".shape");
+    const allCards = document.querySelectorAll(".component");
 
     allDots.forEach(dot => {
       const matchesType = !activeFilters.type || dot.getAttribute("data-type") === activeFilters.type;
@@ -74,6 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.style.display = "none";
       }
     });
+      allCards.forEach(card => {
+    const matchesType = !activeFilters.type || card.getAttribute("data-type") === activeFilters.type;
+    const matchesImpact = !activeFilters.impact || card.getAttribute("data-impact") === activeFilters.impact;
+    const matchesTime = !activeFilters.time || card.getAttribute("data-time") === activeFilters.time;
+
+    card.style.display = (matchesType && matchesImpact && matchesTime) ? "block" : "none";
+  });
   }
 });
 
