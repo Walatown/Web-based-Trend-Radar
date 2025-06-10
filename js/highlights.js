@@ -1,11 +1,9 @@
-const components = document.querySelectorAll('.component');
-
 let currentlyHighlighted = null;
 let timeout = null;
 
 const observer = new IntersectionObserver(
   (entries) => {
-    let visibleEntries = entries
+    const visibleEntries = entries
       .filter(entry => entry.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
@@ -16,7 +14,6 @@ const observer = new IntersectionObserver(
         if (currentlyHighlighted) {
           clearTimeout(timeout);
           currentlyHighlighted.classList.remove('highlight');
-
 
           const previousId = currentlyHighlighted.getAttribute('data-id');
           const prevRadar = document.querySelector(`.shape[data-id="${previousId}"]`);
@@ -33,19 +30,28 @@ const observer = new IntersectionObserver(
     }
   },
   {
-    root: null, // viewport
+    root: null,
     threshold: 1.0
   }
 );
 
-document.addEventListener("DOMContentLoaded", () => {
-  const components = document.querySelectorAll(".component");
+export function activateHighlightsAndPopups() {
+  const components = document.querySelectorAll('.component');
+
+  if (components.length === 0) {
+    console.warn('⚠️ No components found to observe');
+    return;
+  }
 
   components.forEach(component => {
+    observer.observe(component);
+
     component.addEventListener("click", () => {
-      showPopup(); // This will load and display your pop_up.html
+      if (typeof showPopup === "function") {
+        showPopup();
+      }
     });
   });
-});
 
-components.forEach(component => observer.observe(component));
+  console.log(`✅ Observing ${components.length} components`);
+}
