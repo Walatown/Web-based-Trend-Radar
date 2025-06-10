@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../css/radar.css" />
   <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/pop_up.css" />
+  <link rel="stylesheet" href="../css/presentationMode.css" />
 </head>
 
 <body>
@@ -86,37 +87,79 @@
     </div> 
 
     <!-- Right: Radar -->
-     <div class="radar-overview">
-        <div class="radar-wrapper">
-          <img class="radar-img" src="../assets/radar.svg" />
-          <div id="shape-container"></div>
+    <div class="radar-overview">
+      <!-- Overview Button -->
+      <button class="overview-btn" id="open-overview">
+        <img src="../assets/overview.jpg" alt="Overview" />
+      </button>
+      
+      <div class="radar-wrapper">
+        <img class="radar-img" src="../assets/radar.svg" />
+        <div id="shape-container"></div>
+      </div>
+
+      <div class="filters">
+        <h3>Focus areas</h3>
+        <div class="filter-group" id="type-filters">
+          <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology</button>
+          <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social</button>
         </div>
 
-        <div class="filters">
-          <h3>Focus areas</h3>
-          <div class="filter-group" id="type-filters">
-            <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology</button>
-            <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social</button>
-          </div>
+        <div class="filter-group" id="impact-filters">
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="low">Low</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">Medium</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="high">High</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">Highest</button>
+        </div>
 
-          <div class="filter-group" id="impact-filters">
-            <button class="filter-btn" data-filter-type="impact" data-filter-value="low">Low</button>
-            <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">Medium</button>
-            <button class="filter-btn" data-filter-type="impact" data-filter-value="high">High</button>
-            <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">Highest</button>
-          </div>
-
-          <div class="filter-group" id="time-filters">
-            <button class="filter-btn" data-filter-type="time" data-filter-value="0-3">0-3 years</button>
-            <button class="filter-btn" data-filter-type="time" data-filter-value="3-5">3-5 years</button>
-            <button class="filter-btn" data-filter-type="time" data-filter-value="10+">10+ years</button>
-          </div>
+        <div class="filter-group" id="time-filters">
+          <button class="filter-btn" data-filter-type="time" data-filter-value="0-3">0-3 years</button>
+          <button class="filter-btn" data-filter-type="time" data-filter-value="3-5">3-5 years</button>
+          <button class="filter-btn" data-filter-type="time" data-filter-value="10+">10+ years</button>
         </div>
       </div>
+    </div>
   </main>
+
+
+  <div id="radar-modal">
+    <div class="modal-content">
+      <!-- Close Button -->
+      <button class="close-btn" id="close-overview">&times;</button>
+
+      <!-- ** Duplicate of the Radar + Filters ** -->
+      <div class="radar-wrapper">
+        <img class="radar-img" src="../assets/radar.svg" />
+        <div id="modal-shape-container"></div>
+      </div>
+
+      <div class="filters">
+        <h3>Focus areas</h3>
+        <div class="filter-group" id="modal-type-filters">
+          <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology</button>
+          <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social</button>
+        </div>
+
+        <div class="filter-group" id="modal-impact-filters">
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="low">Low</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">Medium</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="high">High</button>
+          <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">Highest</button>
+        </div>
+
+        <div class="filter-group" id="modal-time-filters">
+          <button class="filter-btn" data-filter-type="time" data-filter-value="0-3">0-3 years</button>
+          <button class="filter-btn" data-filter-type="time" data-filter-value="3-5">3-5 years</button>
+          <button class="filter-btn" data-filter-type="time" data-filter-value="10+">10+ years</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="../js/highlights.js"></script>
   <script src="../js/pop_up.js"></script>
   <script src="../js/radar.js"></script>
+  <script src="../js/presentationMode.js"></script>
 </body>
 </html>
