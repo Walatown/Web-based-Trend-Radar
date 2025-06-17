@@ -1,13 +1,25 @@
-// Store all dot data on page load
-const allDotData = [];
+import { getTrends } from './databaseConnection.js';
 
-/**
- * placeShapeAt(xRatio, yRatio, shape, options)
- *
- * - Records each dot's data (xRatio, yRatio, shape, options) into allDotData.
- * - Immediately draws a dot into the main "#shape-container".
- * - DOES NOT draw into "#modal-shape-container" here, because that container is hidden at load.
- */
+export async function loadAndPlaceTrends() {
+  const trends = await getTrends();
+
+  trends.forEach(trend => {
+    if (trend.Name?.toLowerCase() === 'other') return;
+    console.log("Trend data:", trend.Shape);
+    placeShapeAt(
+      trend.xRatio,
+      trend.yRatio,
+      trend.Shape?.toLowerCase() || 'circle',
+      {
+        id: `trend-${trend.Id}`,
+        label: trend.Name,
+        type: trend.Label?.toLowerCase() || 'unknown',
+      }
+
+    );
+  });
+}
+
 function placeShapeAt(xRatio, yRatio, shape, options = {}) {
   // Save this data for later use in the modal
   allDotData.push({ xRatio, yRatio, shape, options });
@@ -48,11 +60,10 @@ function placeShapeAt(xRatio, yRatio, shape, options = {}) {
   container.appendChild(div);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // FILTER BUTTON LOGIC
-  const filterButtons = document.querySelectorAll('.filter-btn');
+document.addEventListener("DOMContentLoaded", () => {
 
-  // Store active filters
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
   const activeFilters = {
     type: null,
     impact: null,
@@ -65,12 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const filterValue = button.getAttribute('data-filter-value');
       const isSelected = button.classList.contains('active');
 
-      // Deselect all buttons of the same type
-      document
-        .querySelectorAll(`.filter-btn[data-filter-type="${filterType}"]`)
-        .forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll(`.filter-btn[data-filter-type="${filterType}"]`).forEach(btn => {
+        btn.classList.remove("active");
+      });
 
-      // Toggle this button
       if (!isSelected) {
         button.classList.add('active');
         activeFilters[filterType] = filterValue;
@@ -169,38 +178,10 @@ document.addEventListener('DOMContentLoaded', () => {
  * These calls populate allDotData and render in "#shape-container".
  */
 window.addEventListener('load', () => {
-  placeShapeAt(0.4, 0.4, 'circle', { id: 'trend-4', type: 'technology' });
-  placeShapeAt(0.3, 0.2, 'triangle', {
-    label: 'Humanoids',
-    id: 'trend-2',
-    type: 'social',
-    impact: 'low',
-    time: '10+'
-  });
-  placeShapeAt(0.4, 0.7, 'circle', {
-    label: 'Labour Shortage',
-    id: 'trend-3',
-    type: 'technology',
-    impact: 'high',
-    time: '10+'
-  });
-  placeShapeAt(0.6, 0.6, 'triangle', { id: 'trend-5', type: 'social' });
-  placeShapeAt(0.45, 0.35, 'triangle', {
-    label: 'Net Zero',
-    id: 'trend-7',
-    type: 'social'
-  });
-  placeShapeAt(0.55, 0.35, 'triangle', {
-    label: 'Spacial Constraints',
-    id: 'trend-6',
-    type: 'social'
-  });
-  // Test for a custom dot
-  placeShapeAt(0.5, 0.4, 'circle', {
-    label: 'Generative AI',
-    id: 'trend-1',
-    type: 'technology',
-    impact: 'highest',
-    time: '0-3'
+
+  loadAndPlaceTrends();
+  window.addEventListener('load', () => {
+    loadAndPlaceTrends();
   });
 });
+
