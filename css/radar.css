@@ -108,10 +108,9 @@
   }
 
 .filters {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
+  background-color:rgba(241, 241, 241, 1);
+  border-radius: 10px;
+  font-size:2vw;
 }
   .filter-btn {
   padding: 0.5vw 1vw;
@@ -142,3 +141,137 @@
   pointer-events: none;
   display: none;
 }
+.legend{
+  display:flex;
+  justify-content:space-between;
+  margin-top:1.5vw;
+}
+.trend-type-social{
+  font-size:1.2vw;
+}
+.trend-type-technology{
+  font-size:1.2vw;
+}
+.filter-main-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #f3f3f3;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  font-family: 'Abel', sans-serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+  margin-top:3vw;
+  margin-left:5vw;
+}
+
+.filter-main-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.filter-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.filter-dropdown-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.filter-main-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f27c1e;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.filter-dropdown {
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width:40vw;
+  margin-left:5vw;
+}
+
+.hidden {
+  max-height: 0;
+  padding: 0 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-dropdown:not(.hidden) {
+  max-height: 1000px; /* large enough to show everything */
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background-color: #f3f3f3;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width:auto;
+}
+
+.filter-btn.selected {
+  background-color: #ffa94d;
+  color: white;
+  border-color: #ffa94d;
+}
+
+.show-results-btn {
+  margin-top: 10px;
+  background-color: #f27c1e;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.trend-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 100%;
+  margin-bottom: 4px;
+}
+
+.read-more {
+  display: inline-block;
+  color: #007BFF;
+  font-weight: 500;
+  font-size: 0.9em;
+  margin-left:2vw;
+}
+
+

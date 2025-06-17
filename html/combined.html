@@ -35,7 +35,42 @@
       </div>
       <div class="list-intro-wrapper">
         <img id="intro-svg" src="../assets/scroll.svg" />
-        <div class="list" id="trend-list"></div>
+        <div class="list-and-filters" id="list-and-filters">
+          <div class="filter-dropdown-container">
+            <button class="filter-main-btn">
+              <img width="20" height="20" src="https://img.icons8.com/ios-filled/50/filter--v1.png" alt="filter--v1"/>
+              <span>Filter</span>
+            </button>
+          
+            <div id="filter-dropdown" class="filter-dropdown hidden">
+              <h3>Type of trend:</h3>
+              <div class="filter-group" id="type-filters">
+                <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social & Business trends</button>
+                <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology trends</button>
+              </div>
+          
+              <h3>Impact level:</h3>
+              <div class="filter-group" id="impact-filters">
+                <button class="filter-btn" data-filter-type="impact" data-filter-value="low">low impact</button>
+                <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">medium impact</button>
+                <button class="filter-btn" data-filter-type="impact" data-filter-value="high">high impact</button>
+                <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">highest impact</button>
+              </div>
+          
+              <h3>Timeline:</h3>
+              <div class="filter-group" id="time-filters">
+                <button class="filter-btn" data-filter-type="time" data-filter-value="0-3">0-3 years</button>
+                <button class="filter-btn" data-filter-type="time" data-filter-value="3-5">3-5 years</button>
+                <button class="filter-btn" data-filter-type="time" data-filter-value="5-10">5-10 years</button>
+              </div>
+          
+              <button class="show-results-btn">Show results</button>
+            </div>
+          </div>
+    
+          <div class="list" id="trend-list"></div>
+        </div>
+        
       </div>
     </div> 
 
@@ -51,26 +86,11 @@
         <div id="shape-container"></div>
       </div>
 
-      <div class="filters">
-        <h3>Focus areas</h3>
-        <div class="filter-group" id="type-filters">
-          <button class="filter-btn" data-filter-type="type" data-filter-value="technology">Technology</button>
-          <button class="filter-btn" data-filter-type="type" data-filter-value="social">Social</button>
-        </div>
-
-        <div class="filter-group" id="impact-filters">
-          <button class="filter-btn" data-filter-type="impact" data-filter-value="low">Low</button>
-          <button class="filter-btn" data-filter-type="impact" data-filter-value="medium">Medium</button>
-          <button class="filter-btn" data-filter-type="impact" data-filter-value="high">High</button>
-          <button class="filter-btn" data-filter-type="impact" data-filter-value="highest">Highest</button>
-        </div>
-
-        <div class="filter-group" id="time-filters">
-          <button class="filter-btn" data-filter-type="time" data-filter-value="0-3 years">0-3 years</button>
-          <button class="filter-btn" data-filter-type="time" data-filter-value="3-5 years">3-5 years</button>
-          <button class="filter-btn" data-filter-type="time" data-filter-value="5-10 years">10+ years</button>
-        </div>
+      <div class="legend">
+        <h2 class="trend-type-social">Social and Business trends</h2>
+        <h2 class="trend-type-technology">Technology trends</h2>
       </div>
+
     </div>
   </main>
 
@@ -116,5 +136,6 @@
   <script type="module" src="../js/databaseConnection.js"></script>
   <script src="../js/presentationMode.js"></script>
   <script src="../js/scroll.js"></script>
+  <script src="../js/dropdown.js"></script>
 </body>
 </html>

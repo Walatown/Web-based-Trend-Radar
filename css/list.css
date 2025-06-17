@@ -151,13 +151,13 @@
   pointer-events: none;
 }
 
-#trend-list {
-  position: relative;
-  z-index: 1;
+.list-and-filters {
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.6s ease-in-out;
+  pointer-events: none; /* optional, blocks interaction until visible */
 }
 
-#trend-list.visible {
+.list-and-filters.visible {
   opacity: 1;
+  pointer-events: auto;
 }

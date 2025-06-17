@@ -18,6 +18,7 @@ export function createTrendComponentHTML(trend) {
         <h2 class="trend-name">${name}</h2>
       </div>
       <p class="trend-text">${description}</p>
+      <span class="read-more">Read more</span>
       <h5 class="impact" data-impact="${impact}">${impact}</h5>
       <h5 class="time">${trend.Timeframe}</h5>
     </div>

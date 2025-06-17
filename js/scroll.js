@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const listContainer = document.querySelector('.list-container');
     const svg = document.getElementById('intro-svg');
-    const trendList = document.getElementById('trend-list');
+    const trendList = document.getElementById('list-and-filters');
   
     if (!listContainer || !svg || !trendList) return;
   
