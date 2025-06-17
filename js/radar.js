@@ -22,7 +22,7 @@ export async function loadAndPlaceTrends() {
 
 function placeShapeAt(xRatio, yRatio, shape, options = {}) {
   // Save this data for later use in the modal
-  allDotData.push({ xRatio, yRatio, shape, options });
+  // allDotData.push({ xRatio, yRatio, shape, options });
 
   // Draw into the main radar only
   const container = document.getElementById('shape-container');
