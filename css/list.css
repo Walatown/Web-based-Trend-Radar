@@ -2,6 +2,9 @@
     width:30vw;
     text-align:center;
     margin-left: 5vw;
+    padding-bottom: 0;
+    margin-bottom: 1vw;
+    border-bottom: 1px solid transparent;
 }
 
 .title{
@@ -128,4 +131,33 @@
 
 .component.highlight[data-type="social"] {
   border-left-color: #a7e380
+}
+.list-intro-wrapper {
+  position: relative;
+  margin-top: 2px;
+  padding-top: 12px;
+}
+
+#intro-svg {
+  position: absolute;
+  top: -60px; /* Overlap the list a bit */
+  left: 42%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 200px;
+  height: auto;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+#trend-list {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#trend-list.visible {
+  opacity: 1;
 }

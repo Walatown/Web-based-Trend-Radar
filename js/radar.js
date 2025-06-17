@@ -1,6 +1,6 @@
 import { getTrends } from './databaseConnection.js';
 
-export async function loadAndPlaceTrends() {
+export async function loadAndPlaceTrends(containerId = 'shape-container') {
   const trends = await getTrends();
 
   trends.forEach(trend => {
@@ -14,18 +14,14 @@ export async function loadAndPlaceTrends() {
         id: `trend-${trend.Id}`,
         label: trend.Name,
         type: trend.Label?.toLowerCase() || 'unknown',
-      }
-
+      },
+      containerId
     );
   });
 }
 
-function placeShapeAt(xRatio, yRatio, shape, options = {}) {
-  // Save this data for later use in the modal
-  // allDotData.push({ xRatio, yRatio, shape, options });
-
-  // Draw into the main radar only
-  const container = document.getElementById('shape-container');
+function placeShapeAt(xRatio, yRatio, shape, options = {}, containerId = 'shape-container') {
+  const container = document.getElementById(containerId);
   if (!container) return;
 
   const rect = container.getBoundingClientRect();
@@ -37,13 +33,12 @@ function placeShapeAt(xRatio, yRatio, shape, options = {}) {
   div.style.left = `${x}px`;
   div.style.top = `${y}px`;
 
-  if (options.color) {
-    div.style.backgroundColor = options.color;
-  }
+  if (options.color) div.style.backgroundColor = options.color;
   if (options.size) {
     div.style.width = `${options.size}px`;
     div.style.height = `${options.size}px`;
   }
+
   if (options.id) {
     div.setAttribute('data-id', options.id);
     div.setAttribute('data-type', options.type || '');
@@ -51,13 +46,33 @@ function placeShapeAt(xRatio, yRatio, shape, options = {}) {
     div.setAttribute('data-time', options.time || '');
   }
 
-  // Tooltip label
   div.setAttribute(
     'data-label',
     options.label || `(${xRatio.toFixed(2)}, ${yRatio.toFixed(2)})`
   );
 
   container.appendChild(div);
+
+  div.addEventListener('mouseenter', (e) => {
+    const label = div.getAttribute('data-label');
+    shapeTooltip.textContent = label;
+    shapeTooltip.style.display = 'block';
+
+    document.querySelectorAll('.shape').forEach(s => {
+      if (!s.classList.contains('shape-highlight')) {
+        s.style.zIndex = '1';
+      }
+    });
+
+    div.style.zIndex = '9999';
+  });
+
+  div.addEventListener('mouseleave', () => {
+    shapeTooltip.style.display = 'none';
+    if (!div.classList.contains('shape-highlight')) {
+      div.style.zIndex = '1';
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -114,6 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.style.display = (matchesType && matchesImpact && matchesTime) ? 'block' : 'none';
     });
+
+    console.log('🧪 Active filters:', activeFilters); // <--- Add this line
   }
 
   // OPEN "OVERVIEW" BUTTON: populate #modal-shape-container
@@ -126,40 +143,41 @@ document.addEventListener("DOMContentLoaded", () => {
       const modalContainer = document.getElementById('modal-shape-container');
 
       // Clear any existing dots in the modal (if reopening)
-      modalContainer.innerHTML = '';
+      document.getElementById('modal-shape-container').innerHTML = '';
 
       // For each saved dot, compute its absolute position in the modal
-      allDotData.forEach(({ xRatio, yRatio, shape, options }) => {
-        const rect = modalContainer.getBoundingClientRect();
-        const x = rect.width * xRatio;
-        const y = rect.height * yRatio;
+      // allDotData.forEach(({ xRatio, yRatio, shape, options }) => {
+      //   const rect = modalContainer.getBoundingClientRect();
+      //   const x = rect.width * xRatio;
+      //   const y = rect.height * yRatio;
 
-        const div = document.createElement('div');
-        div.classList.add('shape', shape.toLowerCase());
-        div.style.left = `${x}px`;
-        div.style.top = `${y}px`;
+      //   const div = document.createElement('div');
+      //   div.classList.add('shape', shape.toLowerCase());
+      //   div.style.left = `${x}px`;
+      //   div.style.top = `${y}px`;
 
-        if (options.color) {
-          div.style.backgroundColor = options.color;
-        }
-        if (options.size) {
-          div.style.width = `${options.size}px`;
-          div.style.height = `${options.size}px`;
-        }
-        if (options.id) {
-          div.setAttribute('data-id', options.id);
-          div.setAttribute('data-type', options.type || '');
-          div.setAttribute('data-impact', options.impact || '');
-          div.setAttribute('data-time', options.time || '');
-        }
+      //   if (options.color) {
+      //     div.style.backgroundColor = options.color;
+      //   }
+      //   if (options.size) {
+      //     div.style.width = `${options.size}px`;
+      //     div.style.height = `${options.size}px`;
+      //   }
+      //   if (options.id) {
+      //     div.setAttribute('data-id', options.id);
+      //     div.setAttribute('data-type', options.type || '');
+      //     div.setAttribute('data-impact', options.impact || '');
+      //     div.setAttribute('data-time', options.time || '');
+      //   }
 
-        div.setAttribute(
-          'data-label',
-          options.label || `(${xRatio.toFixed(2)}, ${yRatio.toFixed(2)})`
-        );
+      //   div.setAttribute(
+      //     'data-label',
+      //     options.label || `(${xRatio.toFixed(2)}, ${yRatio.toFixed(2)})`
+      //   );
 
-        modalContainer.appendChild(div);
-      });
+      //   modalContainer.appendChild(div);
+      // });
+      loadAndPlaceTrends('modal-shape-container');
 
       // Re-apply filters so that any "activeFilters" hide/show consistently
       applyFilters();
@@ -170,6 +188,27 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById('close-overview').addEventListener('click', () => {
     const modal = document.getElementById('radar-modal');
     modal.style.display = 'none';
+  });
+});
+
+const shapeTooltip = document.createElement('div');
+shapeTooltip.className = 'tooltip';
+document.body.appendChild(shapeTooltip);
+
+document.querySelectorAll('.shape').forEach(shape => {
+  shape.addEventListener('mouseenter', (e) => {
+    const label = shape.getAttribute('data-label');
+    shapeTooltip.textContent = label;
+    shapeTooltip.style.display = 'block';
+  });
+
+  shape.addEventListener('mousemove', (e) => {
+    shapeTooltip.style.left = `${e.clientX + 10}px`;
+    shapeTooltip.style.top = `${e.clientY - 10}px`;
+  });
+
+  shape.addEventListener('mouseleave', () => {
+    shapeTooltip.style.display = 'none';
   });
 });
 
@@ -184,4 +223,6 @@ window.addEventListener('load', () => {
     loadAndPlaceTrends();
   });
 });
+
+
 
