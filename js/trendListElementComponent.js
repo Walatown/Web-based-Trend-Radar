@@ -27,8 +27,6 @@ export function createTrendComponentHTML(trend) {
 export function handleTrendClick(element) {
   const trendJson = element.getAttribute("data-trend").replace(/&apos;/g, "'");
   const trend = JSON.parse(trendJson);
-  showPopup(trend); // Make sure showPopup is also imported or in the global scope
+  showPopup(trend);
 }
-
-// Expose to global scope so inline onclick works
 window.handleTrendClick = handleTrendClick;

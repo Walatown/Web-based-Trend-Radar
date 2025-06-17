@@ -9,11 +9,10 @@ export async function getTrends() {
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     return await response.json();
   } catch (err) {
-    console.error("❌ Failed to fetch trends:", err);
+    console.error("Failed to fetch trends:", err);
     return [];
   }
 }
-
 
 getTrends().then(trends => {
   const listContainer = document.getElementById('trend-list');
@@ -21,12 +20,6 @@ getTrends().then(trends => {
 
   trends.forEach(trendData => {
     const trend = new Trend(trendData);
-    // trend.displayInfo();
-  
-    // ✅ Log shape to console
-    console.log("Placing shape:", trend.shape);
-  
-    
   });
 
   // Wait for the DOM to render

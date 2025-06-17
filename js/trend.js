@@ -24,20 +24,4 @@ export class Trend {
       this.size = Size;
       this.label = Label;
     }
-  
-    displayInfo() {
-      console.log("=== Trend Information ===");
-      console.log(`ID         : ${this.id}`);
-      console.log(`Name       : ${this.name}`);
-      console.log(`Description: ${this.description}`);
-      console.log(`Impact     : ${this.impact}`);
-      console.log(`Timeframe  : ${this.timeframe}`);
-      console.log(`xRatio     : ${this.xRatio}`);
-      console.log(`yRatio     : ${this.yRatio}`);
-      console.log(`Shape      : ${this.shape}`);
-      console.log(`Color      : ${this.color}`);
-      console.log(`Size       : ${this.size}`);
-      console.log(`Label      : ${this.label}`);
-      console.log("==========================");
-    }
   }
